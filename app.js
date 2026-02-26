@@ -7,6 +7,8 @@ const taskList = document.getElementById("taskList");
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
 const taskXp = document.getElementById("taskXp");
+const weekStrip = document.getElementById("weekStrip");
+const screenTitle = document.getElementById("screenTitle");
 
 const levelValue = document.getElementById("levelValue");
 const xpValue = document.getElementById("xpValue");
@@ -57,6 +59,7 @@ function wireTabs() {
       const tab = button.dataset.tab;
       document.getElementById("scheduleTab").classList.toggle("active", tab === "schedule");
       document.getElementById("tasksTab").classList.toggle("active", tab === "tasks");
+      screenTitle.textContent = tab === "schedule" ? "Schedule" : "Tasks";
     });
   });
 }
@@ -129,23 +132,27 @@ function updateStreak() {
 function renderAll() {
   renderSchedule();
   renderTasks();
+  renderWeekStrip();
   renderStats();
   renderGoalsChart();
 }
 
 function renderSchedule() {
   scheduleList.innerHTML = "";
-  state.schedule.forEach((entry) => {
-    const card = document.createElement("article");
-    card.className = "item";
-    card.innerHTML = `
-      <div>
-        <div class="item-title">${escapeHtml(entry.title)}</div>
-        <small>${escapeHtml(entry.note)}</small>
+  state.schedule.forEach((entry, index) => {
+    const row = document.createElement("article");
+    row.className = "schedule-item";
+    row.innerHTML = `
+      <div class="schedule-time">${entry.time}</div>
+      <div class="schedule-card tone-${(index % 4) + 1}">
+        <div>
+          <div class="item-title">${escapeHtml(entry.title)}</div>
+          <small>${escapeHtml(entry.note)}</small>
+        </div>
+        <span class="arrow">›</span>
       </div>
-      <strong>${entry.time}</strong>
     `;
-    scheduleList.appendChild(card);
+    scheduleList.appendChild(row);
   });
 }
 
@@ -159,17 +166,20 @@ function renderTasks() {
     return;
   }
 
-  state.tasks.forEach((task) => {
+  state.tasks.forEach((task, index) => {
     const card = document.createElement("article");
-    card.className = `item ${task.done ? "done" : ""}`;
+    card.className = `task-card tone-${(index % 5) + 1} ${task.done ? "done" : ""}`;
+    const completionLabel = task.completedAt
+      ? formatDate(task.completedAt)
+      : formatDate(task.createdAt);
 
     card.innerHTML = `
       <div>
         <div class="item-title">${escapeHtml(task.title)}</div>
-        <small>+${task.xp} XP</small>
+        <small>Completion date: ${completionLabel}</small>
       </div>
-      <div>
-        <button data-action="done" data-id="${task.id}" aria-label="Mark done">${task.done ? "Done" : "✓"}</button>
+      <div class="task-actions">
+        <button data-action="done" data-id="${task.id}" aria-label="Mark done" ${task.done ? "disabled" : ""}>${task.done ? "✓" : "□"}</button>
         <button data-action="delete" data-id="${task.id}" aria-label="Delete task">✕</button>
       </div>
     `;
@@ -184,6 +194,22 @@ function renderTasks() {
       if (action === "done") toggleTask(id);
       if (action === "delete") deleteTask(id);
     });
+  });
+}
+
+function renderWeekStrip() {
+  if (!weekStrip) return;
+  const today = new Date();
+  const days = getLastSevenDays();
+  weekStrip.innerHTML = "";
+
+  days.forEach((day) => {
+    const date = new Date(day.key);
+    const cell = document.createElement("div");
+    const isToday = date.toDateString() === today.toDateString();
+    cell.className = `week-day ${isToday ? "active" : ""}`;
+    cell.innerHTML = `<span>${day.label}</span><strong>${date.getDate()}</strong>`;
+    weekStrip.appendChild(cell);
   });
 }
 
@@ -239,6 +265,14 @@ function getLastSevenDays() {
   }
 
   return result;
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  const day = date.getDate();
+  const month = date.toLocaleString(undefined, { month: "short" });
+  return `${day} ${month}`;
 }
 
 function renderStats() {
