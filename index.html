@@ -13,66 +13,74 @@
   </head>
   <body>
     <main class="app-shell">
-      <header class="topbar">
-        <div>
-          <p class="muted">7K Productivity</p>
-          <h1 id="screenTitle">Schedule</h1>
-        </div>
-        <div class="date-chip" aria-label="Today date">
-          <span>Tue</span>
-          <span>Aug 20</span>
-          <strong>18</strong>
-        </div>
-        <button id="installBtn" class="ghost hidden" aria-label="Install app">Install</button>
-      </header>
+      <div class="app-body">
+        <aside class="sidebar" aria-label="Main sidebar">
+          <button class="icon-btn" aria-label="Menu">⠿</button>
+          <div class="day-rail" aria-label="Weekdays">
+            <button class="day" data-day="1">M</button>
+            <button class="day" data-day="2">T</button>
+            <button class="day" data-day="3">W</button>
+            <button class="day" data-day="4">T</button>
+            <button class="day" data-day="5">F</button>
+            <button class="day" data-day="6">S</button>
+            <button class="day" data-day="0">S</button>
+          </div>
+          <button class="icon-btn" aria-label="Settings">⚙</button>
+        </aside>
 
-      <section class="level-strip">
-        <p><strong>Lvl <span id="levelValue">1</span></strong></p>
-        <p>XP <span id="xpValue">0</span>/100</p>
-        <p>Streak <span id="streakValue">0</span>d</p>
-        <progress id="xpBar" max="100" value="0" aria-label="XP progress"></progress>
-      </section>
+        <section class="content-wrap">
+          <header class="topbar">
+            <div>
+              <p class="muted">7K Productivity</p>
+              <h1 id="screenTitle">Schedule</h1>
+            </div>
+            <div class="date-chip" aria-label="Today date">
+              <span>Tue</span>
+              <span>Aug 20</span>
+              <strong>18</strong>
+            </div>
+            <button id="installBtn" class="ghost hidden" aria-label="Install app">Install</button>
+          </header>
 
-      <section class="goals-wrap">
-        <div class="goals-head">
-          <p class="muted">7-day goals chart</p>
-          <p class="muted" id="goalsSummary">0 tasks done this week</p>
-        </div>
-        <div id="goalsChart" class="goals-chart" aria-label="Weekly goals chart"></div>
-      </section>
+          <section class="level-strip">
+            <p><strong>Lvl <span id="levelValue">1</span></strong></p>
+            <p>XP <span id="xpValue">0</span>/100</p>
+            <p>Streak <span id="streakValue">0</span>d</p>
+            <progress id="xpBar" max="100" value="0" aria-label="XP progress"></progress>
+          </section>
 
-      <section class="tabs">
-        <button class="tab active" data-tab="schedule">Schedule</button>
-        <button class="tab" data-tab="tasks">Tasks</button>
-      </section>
+          <section class="goals-wrap">
+            <div class="goals-head">
+              <p class="muted">7-day goals chart</p>
+              <p class="muted" id="goalsSummary">0 tasks done this week</p>
+            </div>
+            <div id="goalsChart" class="goals-chart" aria-label="Weekly goals chart"></div>
+          </section>
 
-      <section id="scheduleTab" class="panel active">
-        <div class="schedule-layout">
-          <aside class="day-rail" aria-label="Weekdays">
-            <button class="day active">T</button>
-            <button class="day">W</button>
-            <button class="day">T</button>
-            <button class="day">F</button>
-            <button class="day">S</button>
-            <button class="day">S</button>
-          </aside>
-          <div id="scheduleList" class="schedule-list"></div>
-        </div>
-      </section>
+          <section class="tabs">
+            <button class="tab active" data-tab="schedule">Schedule</button>
+            <button class="tab" data-tab="tasks">Tasks</button>
+          </section>
 
-      <section id="tasksTab" class="panel">
-        <div id="weekStrip" class="week-strip" aria-label="Week overview"></div>
-        <form id="taskForm" class="task-form compact">
-          <input id="taskInput" type="text" placeholder="Add a task..." maxlength="80" required />
-          <select id="taskXp">
-            <option value="10">Easy (+10 XP)</option>
-            <option value="20" selected>Normal (+20 XP)</option>
-            <option value="35">Hard (+35 XP)</option>
-          </select>
-          <button type="submit">Add</button>
-        </form>
-        <div id="taskList" class="tasks-list"></div>
-      </section>
+          <section id="scheduleTab" class="panel active">
+            <div id="scheduleList" class="schedule-list"></div>
+          </section>
+
+          <section id="tasksTab" class="panel">
+            <div id="weekStrip" class="week-strip" aria-label="Week overview"></div>
+            <form id="taskForm" class="task-form compact">
+              <input id="taskInput" type="text" placeholder="Add a task..." maxlength="80" required />
+              <select id="taskXp">
+                <option value="10">Easy (+10 XP)</option>
+                <option value="20" selected>Normal (+20 XP)</option>
+                <option value="35">Hard (+35 XP)</option>
+              </select>
+              <button type="submit">Add</button>
+            </form>
+            <div id="taskList" class="tasks-list"></div>
+          </section>
+        </section>
+      </div>
     </main>
 
     <script src="app.js" defer></script>

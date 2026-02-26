@@ -9,6 +9,7 @@ const taskInput = document.getElementById("taskInput");
 const taskXp = document.getElementById("taskXp");
 const weekStrip = document.getElementById("weekStrip");
 const screenTitle = document.getElementById("screenTitle");
+const sidebarDays = document.querySelectorAll(".sidebar .day");
 
 const levelValue = document.getElementById("levelValue");
 const xpValue = document.getElementById("xpValue");
@@ -33,6 +34,7 @@ if (state.schedule.length === 0) {
 
 wireTabs();
 wireTaskForm();
+setSidebarToday();
 renderAll();
 registerServiceWorker();
 
@@ -273,6 +275,14 @@ function formatDate(value) {
   const day = date.getDate();
   const month = date.toLocaleString(undefined, { month: "short" });
   return `${day} ${month}`;
+}
+
+function setSidebarToday() {
+  if (!sidebarDays.length) return;
+  const today = new Date().getDay();
+  sidebarDays.forEach((button) => {
+    button.classList.toggle("active", Number(button.dataset.day) === today);
+  });
 }
 
 function renderStats() {
