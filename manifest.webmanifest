@@ -1,0 +1,23 @@
+{
+  "name": "7K Leveling Productivity",
+  "short_name": "7K Leveling",
+  "description": "Lightweight productivity app with a leveling system.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d67856",
+  "theme_color": "#d67856",
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

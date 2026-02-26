@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="120" fill="#d67856" />
+  <rect x="86" y="96" width="340" height="325" rx="64" fill="#f7f7f6" />
+  <rect x="128" y="164" width="256" height="44" rx="22" fill="#8f5fa8" />
+  <rect x="128" y="236" width="197" height="44" rx="22" fill="#5fa4c9" />
+  <rect x="128" y="308" width="144" height="44" rx="22" fill="#deac4b" />
+  <text x="256" y="468" text-anchor="middle" font-size="64" font-family="Segoe UI, Arial" fill="#ffffff">7K</text>
+</svg>

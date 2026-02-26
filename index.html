@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d67856" />
+    <meta name="description" content="7K Leveling — lightweight productivity PWA" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>7K Leveling</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="muted">Today</p>
+          <h1>7K Leveling</h1>
+        </div>
+        <button id="installBtn" class="ghost hidden">Install</button>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card">
+          <p class="muted">Level</p>
+          <h2 id="levelValue">1</h2>
+        </article>
+        <article class="stat-card">
+          <p class="muted">XP</p>
+          <h2><span id="xpValue">0</span>/100</h2>
+        </article>
+        <article class="stat-card streak">
+          <p class="muted">Streak</p>
+          <h2><span id="streakValue">0</span>d</h2>
+        </article>
+      </section>
+
+      <section class="progress-wrap">
+        <label for="xpBar" class="muted">Progress to next level</label>
+        <progress id="xpBar" max="100" value="0"></progress>
+      </section>
+
+      <section class="goals-wrap">
+        <div class="goals-head">
+          <p class="muted">7-day goals chart</p>
+          <p class="muted" id="goalsSummary">0 tasks done this week</p>
+        </div>
+        <div id="goalsChart" class="goals-chart" aria-label="Weekly goals chart"></div>
+      </section>
+
+      <section class="tabs">
+        <button class="tab active" data-tab="schedule">Schedule</button>
+        <button class="tab" data-tab="tasks">Tasks</button>
+      </section>
+
+      <section id="scheduleTab" class="panel active">
+        <div id="scheduleList" class="list"></div>
+      </section>
+
+      <section id="tasksTab" class="panel">
+        <form id="taskForm" class="task-form">
+          <input id="taskInput" type="text" placeholder="Add a task..." maxlength="80" required />
+          <select id="taskXp">
+            <option value="10">Easy (+10 XP)</option>
+            <option value="20" selected>Normal (+20 XP)</option>
+            <option value="35">Hard (+35 XP)</option>
+          </select>
+          <button type="submit">Add</button>
+        </form>
+        <div id="taskList" class="list"></div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
